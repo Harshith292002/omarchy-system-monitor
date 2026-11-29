@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Metrics.js" as Model
 
@@ -13,13 +14,13 @@ Panel {
   ipcTarget: "harshith.system-monitor"
   manageIpc: false
 
-  // Panel content sits on the popup surface (Color.popups.background), not on
+  // Panel content sits on the popup surface (Commons.Color.popups.background), not on
   // the bar. bar.barForeground follows the wallpaper when the bar is
   // transparent, so on a light wallpaper (Kanagawa) it turns dark and vanishes
   // against the dark popup. Pair text with the surface it is drawn on.
-  readonly property color foreground: Color.popups.text
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
-  readonly property color accent: Color.accent
+  readonly property color foreground: Commons.Color.popups.text
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
+  readonly property color accent: Commons.Color.accent
   // Secondary text: popup text faded toward the popup background, so it stays
   // readable on light and dark themes alike (Qt.darker only dims dark themes).
   readonly property color muted: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.7)
