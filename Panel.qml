@@ -235,7 +235,7 @@ Panel {
   readonly property bool hasGpuTemperature: metrics.gpuTemperature >= 0
   readonly property bool hasGpuVram: metrics.gpuVramTotal > 0 && metrics.gpuVramUsed >= 0
   readonly property bool hasGpuGtt: metrics.gpuGttTotal > 0 && metrics.gpuGttUsed >= 0
-  readonly property bool hasGpu: hasGpuUsage || hasGpuTemperature
+  readonly property bool hasGpu: hasGpuUsage || hasGpuTemperature || hasGpuVram
   readonly property int gpuTileCount: (hasGpuUsage ? 1 : 0) + (hasGpuTemperature ? 1 : 0) + (hasGpuVram ? 1 : 0) + (hasGpuGtt ? 1 : 0)
   // A quarter-panel tile clips its "used / total" detail, so a full set of
   // four wraps into two rows of two; up to three still share one row.
