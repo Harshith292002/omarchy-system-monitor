@@ -2,9 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 1.6.0 - 2026-12-31
 
-- Add NVIDIA utilization, temperature, and VRAM monitoring through one
+- Add GPU GTT memory (#12). On `amdgpu`, a GTT tile next to VRAM shows how
+  much system memory the GPU has mapped (`mem_info_gtt_*`), and the tooltip's
+  GPU line includes it. Integrated graphics with a small VRAM carve-out lean
+  on GTT heavily, so there it is often the more telling memory reading
+- A card that fills all four GPU tiles (utilization, temperature, VRAM, and
+  GTT) shows them as two rows of two, so every used/total figure fits
+- Add NVIDIA utilization, temperature, and VRAM monitoring (#14) through one
   continuous `nvidia-smi` process at the configured refresh interval. Select
   adapters by capability and VRAM alongside sysfs GPUs, then sample by UUID.
 - Read NVIDIA VRAM capacity once and sample used VRAM only in the open panel.
@@ -12,6 +18,8 @@ All notable changes to this project will be documented in this file.
   off to once a minute while the driver keeps failing.
 - Keep unsupported NVIDIA fields unavailable independently and show
   memory-only GPU readings.
+- Fix theme colors on Qt 6.12 (#16), whose new `QtQuick.Color` type shadowed
+  Omarchy's `Color` singleton
 
 ## 1.5.3 - 2026-10-13
 
