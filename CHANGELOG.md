@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file.
   memory-only GPU readings.
 - Fix theme colors on Qt 6.12 (#16), whose new `QtQuick.Color` type shadowed
   Omarchy's `Color` singleton
+- Escape the fan mode in the bar tooltip, like the interface name already is
 
 ## 1.5.3 - 2026-10-13
 

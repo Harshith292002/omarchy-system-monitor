@@ -466,7 +466,7 @@ Panel {
         var fan = metrics.fans[fanIndex]
         speeds.push(isFinite(fan.rpm) && fan.rpm >= 0 ? Math.round(fan.rpm) + " RPM" : "—")
       }
-      lines.push("Fans " + speeds.join(" / ") + (metrics.fansManual ? " · " + metrics.fanMode : " · SMC"))
+      lines.push("Fans " + speeds.join(" / ") + (metrics.fansManual ? " · " + Model.escapeMarkup(metrics.fanMode) : " · SMC"))
     }
     lines.push("Load " + loadText() + (interfaceName !== "" ? " · " + interfaceName : ""))
     lines.push("Net ↓ " + formatRate(metrics.networkDownBps) + " ↑ " + formatRate(metrics.networkUpBps))
